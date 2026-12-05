@@ -1,0 +1,17 @@
+Pertanyaan 1: mengapa request jaringan tidak boleh dijalankan langsung di main thread, dan di thread
+mana callback onResponse() berjalan?
+
+Pertanyaan 2: berapa nilai offset untuk menampilkan film urutan ke-101 sampai 125 dengan limit 25,
+dan halaman ke berapa itu?
+
+Pertanyaan 3: mengapa poster_url, year, dan tagline bertipe nullable pada data class Film?
+
+Jawaban 1:
+Request jaringan tidak boleh di main thread karena bersifat blocking dan akan membuat aplikasi hang (tidak responsif), serta Android akan melempar NetworkOnMainThreadException. Callback onResponse() berjalan di main thread.
+
+Jawaban 2:
+Nilai offset adalah 100. Itu adalah halaman ke-5.
+(Perhitungan: Offset = (Halaman - 1) × Limit → (5 - 1) × 25 = 100).
+
+Jawaban 3:
+Karena data dari server JSON tidak selalu lengkap atau bisa bernilai null (kosong). Jika tidak dideklarasikan sebagai nullable (?), aplikasi akan crash saat Gson mencoba mem-parsing nilai null tersebut.
